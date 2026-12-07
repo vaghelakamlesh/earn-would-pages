@@ -121,8 +121,12 @@
     const SUPABASE_ANON_KEY = "sb_publishable_PCXgIpT0VQYXYPfPH_bpeQ_tZNUjaCA";
 
     const hash = new URLSearchParams(location.hash.slice(1));
-    const hadError = hash.get('error') || hash.get('error_code');
-    const isRecovery = hash.get('type') === 'recovery' || hash.has('access_token');
+    const query = new URLSearchParams(location.search);
+    const hadError = hash.get('error') || hash.get('error_code') || query.get('error') || query.get('error_code');
+    const code = query.get('code');
+    const tokenHash = query.get('token_hash');
+    const isRecovery = hash.get('type') === 'recovery' || hash.has('access_token') || Boolean(code) || (Boolean(tokenHash) && query.get('type') === 'recovery');
+
     const $ = id => document.getElementById(id);
     const say = (t, cls) => { $('msg').textContent = t; $('msg').className = cls || ''; };
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -133,14 +137,30 @@
       say('Enter a strong new password for your EARN WOULD account.');
     }
 
-    if (hadError) {
-      say('This reset link has expired or was already used. Request a new reset link inside the EARN WOULD app.', 'err');
-    } else if (!isRecovery) {
-      say('Please open this page using the reset link sent to your email.');
-    } else {
+    (async () => {
+      if (hadError) {
+        return say('This reset link has expired or was already used. Request a new reset link inside the EARN WOULD app.', 'err');
+      }
+      if (!isRecovery) {
+        return say('Please open this page using the reset link sent to your email.');
+      }
+
+      if (code) {
+        const { error } = await sb.auth.exchangeCodeForSession(code);
+        if (!error) return showForm();
+        return say('This reset link is invalid or expired. Request a new link in the app.', 'err');
+      }
+
+      if (tokenHash && query.get('type') === 'recovery') {
+        const { error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' });
+        if (!error) return showForm();
+        return say('This reset link is invalid or expired. Request a new link in the app.', 'err');
+      }
+
       sb.auth.onAuthStateChange(ev => {
         if (ev === 'PASSWORD_RECOVERY') showForm();
       });
+
       setTimeout(async () => {
         if ($('box').hidden) {
           const { data } = await sb.auth.getSession();
@@ -148,7 +168,7 @@
           else say('This reset link is invalid or expired. Request a new link in the app.', 'err');
         }
       }, 2500);
-    }
+    })();
 
     document.querySelectorAll('.eye').forEach(b => {
       b.onclick = () => {
