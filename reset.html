@@ -1,64 +1,183 @@
-<!doctype html><html lang="en"><head><title>Reset password - Earn Would</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-  *{box-sizing:border-box}body{margin:0;background:#0f1720;color:#e8eef3;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-  .card{width:100%;max-width:420px;background:#17222d;border:1px solid #2a3a4a;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-  .card img.logo{width:120px;height:120px;border-radius:26px;display:block;margin:0 auto 14px}
-  h1{font-size:22px;margin:0 0 8px}p{color:#8da0b0;margin:0 0 14px;font-size:15px}
-  .ok{color:#4cc9a0}.err{color:#ef6b6b}
-  .fld{position:relative;margin-bottom:12px;text-align:left}
-  input{width:100%;background:#0a1020;color:#e8eef3;border:1px solid #2a3a4a;border-radius:14px;padding:15px 48px 15px 16px;font:inherit}
-  input:focus{outline:2px solid #f4b740;outline-offset:1px}
-  .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#8da0b0;padding:10px;font-size:13px;width:auto;cursor:pointer}
-  button.main{width:100%;border:0;border-radius:14px;padding:15px;background:#f4b740;color:#1b1400;font:700 16px system-ui;cursor:pointer}
-  button.main:disabled{opacity:.5}
-  a{color:#f4b740;text-decoration:none}.small{font-size:13px;margin-top:18px}
-</style></head><body>
-<div class="card">
-  <img class="logo" src="logo.png" alt="Earn Would">
-  <h1 id="ttl">Reset your password</h1>
-  <p id="msg">Checking your reset link…</p>
-  <form id="box" hidden novalidate>
-    <div class="fld"><input id="pw" type="password" placeholder="New password (min 8 characters)" autocomplete="new-password"><button type="button" class="eye" data-for="pw">Show</button></div>
-    <div class="fld"><input id="pw2" type="password" placeholder="Confirm new password" autocomplete="new-password"><button type="button" class="eye" data-for="pw2">Show</button></div>
-    <button class="main" id="go" type="submit">Save new password</button>
-  </form>
-  <p class="small"><a href="privacy.html">Privacy Policy</a></p>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-  // PASTE the same two values you used in the old reset.html / web/config.js:
-  const SUPABASE_URL = "https://gucqvvkyziaixkkzolmx.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_PCXgIpT0VQYXYPfPH_bpeQ_tZNUjaCA";
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reset Password - EARN WOULD (LEVEL UP)</title>
+  <style>
+    :root {
+      --bg: #080C14;
+      --card: #0F172A;
+      --border: rgba(0, 210, 255, 0.28);
+      --accent: #00D2FF;
+      --gold: #FFB800;
+      --ok: #10B981;
+      --err: #EF4444;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #101B33 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border);
+    }
+    h1 { font-size: 21px; margin: 0 0 8px; color: #FFFFFF; }
+    p { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+    .fld { position: relative; margin-bottom: 12px; text-align: left; }
+    input {
+      width: 100%;
+      background: #080E1C;
+      color: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 14px 56px 14px 14px;
+      font: inherit;
+    }
+    input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .eye {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 0;
+      color: var(--muted);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    button.main {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--gold), #F59E0B);
+      color: #0B0F19;
+      font: 800 15px system-ui, sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+    }
+    button.main:disabled { opacity: 0.55; cursor: not-allowed; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .small { font-size: 12.5px; margin-top: 18px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="logo.png" alt="EARN WOULD Logo">
+    <h1 id="ttl">Reset Your Password</h1>
+    <p id="msg">Checking your password reset link...</p>
 
-  const hash = new URLSearchParams(location.hash.slice(1));      // read BEFORE the client clears it
-  const hadError = hash.get('error') || hash.get('error_code');
-  const isRecovery = hash.get('type') === 'recovery' || hash.has('access_token');
-  const $ = id => document.getElementById(id);
-  const say = (t, cls) => { $('msg').textContent = t; $('msg').className = cls || ''; };
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <form id="box" hidden novalidate>
+      <div class="fld">
+        <input id="pw" type="password" placeholder="New password (min 8 characters)" autocomplete="new-password">
+        <button type="button" class="eye" data-for="pw">Show</button>
+      </div>
+      <div class="fld">
+        <input id="pw2" type="password" placeholder="Confirm new password" autocomplete="new-password">
+        <button type="button" class="eye" data-for="pw2">Show</button>
+      </div>
+      <button class="main" id="go" type="submit">SAVE NEW PASSWORD</button>
+    </form>
 
-  function showForm() { $('box').hidden = false; $('ttl').textContent = 'Set a new password'; say('Choose a new password for your account.'); }
+    <p class="small">
+      <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms &amp; Conditions</a>
+    </p>
+  </main>
 
-  if (hadError) say('This reset link has expired or was already used. Go back to the app and request a new one.', 'err');
-  else if (!isRecovery) say('Open this page from the link in your reset email.');
-  else {
-    sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') showForm(); });
-    setTimeout(async () => { if ($('box').hidden) { const { data } = await sb.auth.getSession(); if (data.session) showForm(); else say('This reset link is not valid. Request a new one in the app.', 'err'); } }, 2500);
-  }
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    const SUPABASE_URL = "https://gucqvvkyziaixkkzolmx.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_PCXgIpT0VQYXYPfPH_bpeQ_tZNUjaCA";
 
-  document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
-    const i = $(b.dataset.for); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show';
-  });
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const hadError = hash.get('error') || hash.get('error_code');
+    const isRecovery = hash.get('type') === 'recovery' || hash.has('access_token');
+    const $ = id => document.getElementById(id);
+    const say = (t, cls) => { $('msg').textContent = t; $('msg').className = cls || ''; };
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  $('box').onsubmit = async e => {
-    e.preventDefault();
-    const a = $('pw').value, b = $('pw2').value;
-    if (a.length < 8) return say('Password must be at least 8 characters.', 'err');
-    if (a !== b) return say('Passwords do not match.', 'err');
-    $('go').disabled = true;
-    const { error } = await sb.auth.updateUser({ password: a });
-    if (error) { $('go').disabled = false; return say(/different|same/i.test(error.message) ? 'Choose a password you have not used before.' : 'Could not save the password. Request a new link and try again.', 'err'); }
-    await sb.auth.signOut();
-    $('box').hidden = true; $('ttl').textContent = 'Password updated'; say('Done! Open the Earn Would app and log in with your new password.', 'ok');
-  };
-</script>
-</body></html>
+    function showForm() {
+      $('box').hidden = false;
+      $('ttl').textContent = 'Set a New Password';
+      say('Enter a strong new password for your EARN WOULD account.');
+    }
+
+    if (hadError) {
+      say('This reset link has expired or was already used. Request a new reset link inside the EARN WOULD app.', 'err');
+    } else if (!isRecovery) {
+      say('Please open this page using the reset link sent to your email.');
+    } else {
+      sb.auth.onAuthStateChange(ev => {
+        if (ev === 'PASSWORD_RECOVERY') showForm();
+      });
+      setTimeout(async () => {
+        if ($('box').hidden) {
+          const { data } = await sb.auth.getSession();
+          if (data && data.session) showForm();
+          else say('This reset link is invalid or expired. Request a new link in the app.', 'err');
+        }
+      }, 2500);
+    }
+
+    document.querySelectorAll('.eye').forEach(b => {
+      b.onclick = () => {
+        const i = $(b.dataset.for);
+        const show = i.type === 'password';
+        i.type = show ? 'text' : 'password';
+        b.textContent = show ? 'Hide' : 'Show';
+      };
+    });
+
+    $('box').onsubmit = async e => {
+      e.preventDefault();
+      const a = $('pw').value;
+      const b = $('pw2').value;
+      if (a.length < 8) return say('Password must be at least 8 characters long.', 'err');
+      if (a !== b) return say('Passwords do not match.', 'err');
+      $('go').disabled = true;
+      const { error } = await sb.auth.updateUser({ password: a });
+      if (error) {
+        $('go').disabled = false;
+        return say(/different|same/i.test(error.message)
+          ? 'Please choose a new password you have not used before.'
+          : 'Could not update password. Request a fresh link and try again.', 'err');
+      }
+      await sb.auth.signOut();
+      $('box').hidden = true;
+      $('ttl').textContent = 'Password Updated';
+      say('Success! Return to the EARN WOULD app and log in with your new password.', 'ok');
+    };
+  </script>
+</body>
+</html>
