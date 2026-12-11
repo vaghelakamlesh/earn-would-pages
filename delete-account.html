@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Delete Account - EARN WOULD (LEVEL UP)</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
       --bg: #080C14;
@@ -11,25 +12,31 @@
       --border: rgba(0, 210, 255, 0.25);
       --accent: #00D2FF;
       --danger: #EF4444;
-      --text: #E2E8F0;
+      --text: #F1F5F9;
       --muted: #94A3B8;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
       line-height: 1.65;
+      overflow-x: hidden;
     }
     .container {
+      width: 100%;
       max-width: 720px;
       margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px;
+      border-radius: 18px;
+      padding: 22px 18px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
     }
     .brand-bar {
@@ -38,80 +45,89 @@
       gap: 14px;
       margin-bottom: 18px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .brand-bar img {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
       border-radius: 14px;
       object-fit: contain;
       border: 1px solid var(--border);
     }
-    h1 { color: var(--danger); margin: 0 0 4px; font-size: 24px; }
-    .meta { color: var(--muted); font-size: 13px; }
-    h2 { color: #FFFFFF; font-size: 17px; margin: 24px 0 8px; }
-    p, li { color: var(--text); font-size: 14.5px; }
-    ul, ol { padding-left: 20px; }
-    li { margin-bottom: 6px; }
+    h1 { color: var(--danger); margin: 0 0 4px; font-size: 22px; line-height: 1.25; }
+    .meta { color: var(--muted); font-size: 13.5px; word-break: break-word; }
+    h2 { color: #FFFFFF; font-size: 18px; margin: 24px 0 8px; }
+    p, li { color: var(--text); font-size: 15px; }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 8px; }
     .box {
-      background: rgba(239, 68, 68, 0.08);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.38);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 14px 15px;
       margin: 16px 0;
-      font-size: 14px;
+      font-size: 14.5px;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; word-break: break-word; }
     a:hover { text-decoration: underline; }
     footer {
       margin-top: 28px;
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
       color: var(--muted);
-      font-size: 13px;
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <div class="brand-bar">
-      <img src="logo.png" alt="EARN WOULD Logo">
-      <div>
-        <h1>Delete Your Account</h1>
-        <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong> | Support: <a href="mailto:earnwould@gmail.com">earnwould@gmail.com</a></div>
+    <div class="panel">
+      <div class="brand-bar">
+        <img src="logo.png" alt="EARN WOULD Logo">
+        <div>
+          <h1>Delete Your Account</h1>
+          <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong><br>Support: <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a></div>
+        </div>
       </div>
+
+      <h2>Option 1: Delete Directly Inside the App (Instant)</h2>
+      <ol>
+        <li>Open the <strong>EARN WOULD</strong> Android app and log in to your account.</li>
+        <li>Tap your avatar icon in the top-right corner to open <strong>Profile</strong>.</li>
+        <li>Open <strong>Settings</strong> and tap <strong>Delete Account</strong>.</li>
+        <li>Confirm the prompt to permanently delete your account.</li>
+      </ol>
+
+      <h2>Option 2: Request Deletion Without App Access</h2>
+      <p>If you cannot access the app, email <a href="mailto:earnwould.support@gmail.com?subject=Delete%20my%20EARN%20WOULD%20account">earnwould.support@gmail.com</a> from your registered email address with the subject <strong>"Delete my EARN WOULD account"</strong> and include your Hunter Codename or Hunter UID. We will verify ownership and complete deletion within <strong>7 days</strong>.</p>
+
+      <h2>What Data Is Deleted</h2>
+      <ul>
+        <li>Your authentication account, Hunter profile, codename, XP, level, attributes, and streaks.</li>
+        <li>Your virtual inventory, Manastones, Gold Coins, cosmetic skins, Evolution Pass progress, missions, habits, duels, guild membership, notification tokens, and support messages.</li>
+      </ul>
+
+      <h2>What Minimal Data Is Retained</h2>
+      <ul>
+        <li>A non-reversible one-way SHA-256 hash of your email address (used solely to prevent ban evasion and multi-account abuse).</li>
+        <li>Minimal purchase verification records if you made in-app purchases, retained solely for legal, tax, and fraud-prevention compliance.</li>
+      </ul>
+
+      <div class="box">
+        <strong>Permanent Action:</strong> Account deletion is irreversible. All virtual currencies, passes, badges, and progress are permanently deleted and cannot be restored or refunded.
+      </div>
+
+      <footer>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="refund.html">Refund Policy</a>
+      </footer>
     </div>
-
-    <h2>Option 1: Delete Directly Inside the App (Instant)</h2>
-    <ol>
-      <li>Open the <strong>EARN WOULD</strong> Android app and log in to your account.</li>
-      <li>Tap your avatar icon in the top-right corner to open <strong>Profile</strong>.</li>
-      <li>Open <strong>Settings</strong> and tap <strong>Delete Account</strong>.</li>
-      <li>Follow the on-screen confirmation prompt to permanently delete your account.</li>
-    </ol>
-
-    <h2>Option 2: Request Deletion Without App Access</h2>
-    <p>If you cannot access the app, send an email from your registered email address to <a href="mailto:earnwould@gmail.com?subject=Delete%20my%20EARN%20WOULD%20account">earnwould@gmail.com</a> with the subject line <strong>"Delete my EARN WOULD account"</strong> and include your Hunter Codename or Hunter UID. We will verify ownership and complete deletion within <strong>7 days</strong>.</p>
-
-    <h2>What Data Is Deleted</h2>
-    <ul>
-      <li>Your authentication account, Hunter profile, codename, XP, level, attributes, and streaks.</li>
-      <li>Your virtual inventory, Manastones, Gold Coins, cosmetic skins, Evolution Pass progress, missions, habits, duels, guild membership, notification tokens, and support messages.</li>
-    </ul>
-
-    <h2>What Minimal Data Is Retained</h2>
-    <ul>
-      <li>A non-reversible one-way SHA-256 hash of your email address (used solely to prevent ban evasion and multi-account abuse).</li>
-      <li>Minimal Google Play Billing transaction verification records if you made in-app purchases, retained solely for legal, tax, and fraud-prevention compliance.</li>
-    </ul>
-
-    <div class="box">
-      <strong>Permanent Action:</strong> Account deletion is irreversible. All virtual currencies, Evolution Pass access, badges, and progress are permanently lost and cannot be restored or refunded.
-    </div>
-
-    <footer>
-      <strong>EARN WOULD (LEVEL UP)</strong> &nbsp;|&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="index.html">Home</a>
-    </footer>
   </main>
 </body>
 </html>
