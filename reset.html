@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Reset Password - EARN WOULD (LEVEL UP)</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
       --bg: #080C14;
@@ -13,35 +14,39 @@
       --gold: #FFB800;
       --ok: #10B981;
       --err: #EF4444;
-      --text: #E2E8F0;
+      --text: #F1F5F9;
       --muted: #94A3B8;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
       background: radial-gradient(circle at top, #101B33 0%, var(--bg) 65%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
       line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
     }
     .card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 22px;
+      padding: 26px 20px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .logo {
-      width: 88px;
-      height: 88px;
+      width: 82px;
+      height: 82px;
       border-radius: 20px;
       object-fit: contain;
       display: block;
@@ -49,18 +54,20 @@
       border: 1px solid var(--border);
     }
     h1 { font-size: 21px; margin: 0 0 8px; color: #FFFFFF; }
-    p { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
+    p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
     .ok { color: var(--ok); }
     .err { color: var(--err); }
     .fld { position: relative; margin-bottom: 12px; text-align: left; }
     input {
       width: 100%;
+      min-height: 48px;
       background: #080E1C;
       color: #FFFFFF;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 12px;
-      padding: 14px 56px 14px 14px;
-      font: inherit;
+      padding: 12px 64px 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
     }
     input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
     .eye {
@@ -71,12 +78,15 @@
       background: none;
       border: 0;
       color: var(--muted);
+      min-height: 40px;
       padding: 8px 10px;
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
     button.main {
       width: 100%;
+      min-height: 48px;
       border: 0;
       border-radius: 12px;
       padding: 14px;
@@ -89,7 +99,17 @@
     button.main:disabled { opacity: 0.55; cursor: not-allowed; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .small { font-size: 12.5px; margin-top: 18px; color: var(--muted); }
+    .small {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -110,9 +130,12 @@
       <button class="main" id="go" type="submit">SAVE NEW PASSWORD</button>
     </form>
 
-    <p class="small">
-      <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms &amp; Conditions</a>
-    </p>
+    <div class="small">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="refund.html">Refund Policy</a>
+    </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
