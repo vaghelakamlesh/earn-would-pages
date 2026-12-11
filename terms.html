@@ -4,31 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Terms &amp; Conditions - EARN WOULD (LEVEL UP)</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
       --bg: #080C14;
       --card: #0F172A;
       --border: rgba(0, 210, 255, 0.25);
       --accent: #00D2FF;
-      --text: #E2E8F0;
+      --text: #F1F5F9;
       --muted: #94A3B8;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
       line-height: 1.65;
+      overflow-x: hidden;
     }
     .container {
-      max-width: 820px;
+      width: 100%;
+      max-width: 780px;
       margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px;
+      border-radius: 18px;
+      padding: 22px 18px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
     }
     .brand-bar {
@@ -37,127 +44,136 @@
       gap: 14px;
       margin-bottom: 18px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .brand-bar img {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
       border-radius: 14px;
       object-fit: contain;
       border: 1px solid var(--border);
     }
-    h1 { color: var(--accent); margin: 0 0 4px; font-size: 24px; }
-    .meta { color: var(--muted); font-size: 13px; }
-    h2 { color: #FFFFFF; font-size: 17.5px; margin: 26px 0 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 6px; }
-    p, li { color: var(--text); font-size: 14.5px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 6px; }
+    h1 { color: var(--accent); margin: 0 0 4px; font-size: 23px; line-height: 1.25; }
+    .meta { color: var(--muted); font-size: 13.5px; word-break: break-word; }
+    h2 {
+      color: #FFFFFF;
+      font-size: 18px;
+      margin: 26px 0 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); font-size: 15px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 8px; }
     .notice {
-      background: rgba(255, 184, 0, 0.09);
+      background: rgba(255, 184, 0, 0.1);
       border: 1px solid rgba(255, 184, 0, 0.42);
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 14px 15px;
       margin: 14px 0;
       color: #FDE68A;
-      font-size: 14px;
+      font-size: 14.5px;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; word-break: break-word; }
     a:hover { text-decoration: underline; }
     footer {
-      margin-top: 32px;
+      margin-top: 28px;
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 14px;
       color: var(--muted);
-      font-size: 13px;
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <div class="brand-bar">
-      <img src="logo.png" alt="EARN WOULD Logo">
-      <div>
-        <h1>Terms &amp; Conditions</h1>
-        <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong> | Last Updated: December 7, 2026 | Contact: <a href="mailto:earnwould@gmail.com">earnwould@gmail.com</a></div>
+    <div class="panel">
+      <div class="brand-bar">
+        <img src="logo.png" alt="EARN WOULD Logo">
+        <div>
+          <h1>Terms &amp; Conditions</h1>
+          <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong><br>Updated: December 11, 2026 &bull; <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a></div>
+        </div>
       </div>
+
+      <p>These Terms &amp; Conditions ("Terms") govern your use of the <strong>EARN WOULD (LEVEL UP)</strong> Android application and related services ("App", "Service"). By registering or using the App, you agree to these Terms, our <a href="privacy.html">Privacy Policy</a>, and our <a href="refund.html">Refund Policy</a>.</p>
+
+      <h2>1. Eligibility &amp; Account Rules</h2>
+      <ul>
+        <li>You must be at least <strong>18 years of age</strong> to create an account and use EARN WOULD.</li>
+        <li>Only <strong>one account per individual</strong> is allowed. You are responsible for safeguarding your login credentials and all activity under your account.</li>
+        <li>Creating multiple accounts or submitting false information to manipulate leaderboards, duels, guilds, or streaks is prohibited.</li>
+      </ul>
+
+      <h2>2. Health, Fitness &amp; Conditioning Disclaimer</h2>
+      <div class="notice">
+        <strong>PHYSICAL SAFETY NOTICE:</strong> EARN WOULD is a gamified habit and personal discipline entertainment app. It is <strong>NOT</strong> medical advice, healthcare software, or a certified personal training service. All guided workouts, daily conditioning tasks, and hydration logs are voluntary and performed at your own risk.
+      </div>
+      <ul>
+        <li>Consult a qualified doctor before starting any physical exercise routine, especially if you have heart, respiratory, joint, back, or other medical conditions.</li>
+        <li>Stop immediately if you experience pain, dizziness, nausea, or shortness of breath.</li>
+        <li>To the maximum extent permitted by law, the developer is not liable for any physical injury, strain, or harm arising from activities performed while using the App.</li>
+      </ul>
+
+      <h2>3. Virtual Items &amp; No Real-Money Payouts</h2>
+      <ul>
+        <li>All in-app currencies, scores, and digital goods — including <strong>XP, Levels, Ranks, Attributes, Manastones, Gold Coins, Titles, Cosmetic Skins, Auras, Badges, Duel Tickets, and Passes</strong> ("Virtual Items") — are limited, revocable digital licenses for in-app entertainment only.</li>
+        <li><strong>Zero Monetary Value:</strong> Virtual Items have <strong>no real-world cash value</strong>, cannot be withdrawn or redeemed for real money, UPI transfers, bank payouts, or gift cards, and cannot be sold or transferred between users.</li>
+        <li>The brand name "EARN WOULD" refers exclusively to earning personal discipline, habits, and in-app progression — it does not offer financial earnings or real-money rewards.</li>
+        <li>We may rebalance Virtual Item values, quest rewards, spin probabilities, or game economy rules to maintain fair gameplay.</li>
+      </ul>
+
+      <h2>4. Random Reward Mechanics</h2>
+      <p>Optional in-app bonus features such as the Daily Spin Wheel or Protocol Chests grant randomized virtual in-app items determined by our servers. These mini-games use virtual progression only, involve no real-money wagering, and award no cash prizes.</p>
+
+      <h2>5. In-App Purchases &amp; Payments</h2>
+      <ul>
+        <li>Optional digital purchases (Gold Coin packs, Manastone bundles, and Passes) are priced in Indian Rupees (INR) or local store currency and processed through authorized payment gateways (such as <strong>Razorpay</strong> for UPI, Google Pay, PhonePe, Paytm, and Cards) or official app store billing (such as <strong>Google Play Billing</strong>), depending on your distribution channel.</li>
+        <li>Digital items are credited immediately after server-side payment verification. Please review our <a href="refund.html">Refund &amp; Cancellation Policy</a> for full details on failed transactions and refund eligibility.</li>
+        <li>Chargeback abuse, payment tampering, or unauthorized third-party top-up tools will result in deduction of credited Virtual Items and permanent account suspension.</li>
+      </ul>
+
+      <h2>6. Advertisements (Google AdMob)</h2>
+      <ul>
+        <li>The App serves optional user-initiated rewarded video ads and other ad formats via <strong>Google AdMob</strong>.</li>
+        <li>Rewarded ad credits are granted only after verified ad completion. Using ad-blockers, modified APKs, emulators, auto-clickers, or scripts to fake ad views is strictly forbidden and leads to immediate account termination.</li>
+      </ul>
+
+      <h2>7. Fair Play, Guilds &amp; Anti-Cheat</h2>
+      <ul>
+        <li>Cheating, exploiting bugs, altering device clock time, reverse-engineering, or tampering with API calls is prohibited.</li>
+        <li>Offensive, hateful, harassing, or infringing codenames, guild names, or guild notices are forbidden and may be removed without notice.</li>
+      </ul>
+
+      <h2>8. Suspension &amp; Account Deletion</h2>
+      <ul>
+        <li>We may suspend or terminate accounts that violate these Terms or engage in fraud/cheating. Upon termination for cause, all Virtual Items are forfeited without refund.</li>
+        <li>You may permanently delete your account anytime via <strong>Profile &gt; Settings &gt; Delete Account</strong> or our <a href="delete-account.html">Account Deletion Page</a>.</li>
+      </ul>
+
+      <h2>9. Intellectual Property</h2>
+      <p>All code, artwork, UI designs, audio assets, and trademarks in EARN WOULD belong to the developer or licensed partners. Copying, decompiling, or redistributing modified versions of the App is prohibited.</p>
+
+      <h2>10. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <ul>
+        <li>The App is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of uninterrupted availability or error-free operation.</li>
+        <li>To the fullest extent permitted by law, the developer shall not be liable for indirect, incidental, or consequential damages, or loss of virtual progress. Where liability cannot be excluded, total cumulative liability shall not exceed the amount paid by you for in-app purchases in the <strong>three (3) months</strong> preceding the claim, or INR 500, whichever is less.</li>
+      </ul>
+
+      <h2>11. Governing Law &amp; Dispute Resolution</h2>
+      <p>These Terms are governed by the laws of <strong>India</strong>. Before initiating any legal claim, you agree to email <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a> and allow at least 30 days for good-faith resolution. Unresolved disputes shall be subject to the exclusive jurisdiction of the competent courts in <strong>Rajkot, Gujarat, India</strong>.</p>
+
+      <footer>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="delete-account.html">Delete Account</a>
+      </footer>
     </div>
-
-    <p>These Terms &amp; Conditions ("Terms") govern your use of the <strong>EARN WOULD (LEVEL UP)</strong> Android application and related services ("App", "Service"). By creating an account or using the App, you confirm that you have read, understood, and agreed to be legally bound by these Terms and our <a href="privacy.html">Privacy Policy</a>.</p>
-
-    <h2>1. Eligibility &amp; Account Rules</h2>
-    <ul>
-      <li>You must be at least <strong>18 years of age</strong> to register and use EARN WOULD.</li>
-      <li>Only <strong>one account per individual</strong> is permitted. You are responsible for keeping your login credentials secure and for all actions taken under your account.</li>
-      <li>Providing false information or creating multiple accounts to manipulate leaderboards, duels, guilds, or rewards is strictly prohibited.</li>
-    </ul>
-
-    <h2>2. Health, Fitness &amp; Conditioning Disclaimer</h2>
-    <div class="notice">
-      <strong>IMPORTANT PHYSICAL SAFETY NOTICE:</strong> EARN WOULD is a gamified habit and self-improvement entertainment app. It is <strong>NOT</strong> medical advice, healthcare software, or a certified personal training service. All guided workouts, daily conditioning tasks, hydration logs, and Evolution Pass challenges are completely voluntary and performed strictly at your own risk.
-    </div>
-    <ul>
-      <li>Consult a qualified doctor before starting any physical exercise routine, especially if you have heart, respiratory, joint, back, or other medical conditions.</li>
-      <li>Stop immediately if you feel pain, dizziness, nausea, or shortness of breath.</li>
-      <li>To the fullest extent allowed by law, the developer is not liable for any physical injury, strain, medical condition, loss, or harm arising from performing activities listed in the App.</li>
-    </ul>
-
-    <h2>3. Virtual Items &amp; No Real-Money Payouts</h2>
-    <ul>
-      <li>All in-app currencies, scores, and digital items — including <strong>XP, Levels, Ranks, Attributes, Manastones, Gold Coins, Titles, Cosmetic Skins, Auras, 3D Avatars, Badges, Duel Tickets, and Evolution Passes</strong> ("Virtual Items") — are strictly limited, revocable, in-app digital licenses for entertainment only.</li>
-      <li><strong>Zero Monetary Value:</strong> Virtual Items have <strong>no real-world cash value</strong>, cannot be redeemed or exchanged for real money, UPI transfers, bank payouts, or gift cards, and cannot be sold or transferred between users.</li>
-      <li>The brand name "EARN WOULD" refers exclusively to earning personal discipline, habits, and in-app game progress — it does not promise real-world income or financial earnings.</li>
-      <li>We may rebalance, update, or modify Virtual Item values, quest rewards, spin odds, guild mechanics, or game economy rules at any time to preserve fair gameplay and server integrity.</li>
-    </ul>
-
-    <h2>4. Random Reward Mechanics Disclosure</h2>
-    <p>Optional in-app bonus features such as the Daily Spin Wheel or Protocol Chests grant randomized virtual in-app items/currencies determined entirely by our servers. These mini-games use virtual in-app progression only, involve no real-money wagering, and award no cash prizes.</p>
-
-    <h2>5. In-App Purchases (Google Play Billing)</h2>
-    <ul>
-      <li>Optional digital purchases (such as Gold Coin packs, Manastone bundles, or Evolution Challenge Passes) are billed exclusively through <strong>Google Play Billing</strong>.</li>
-      <li>Digital goods are delivered to your account only after server-side purchase verification. All purchases are <strong>final and non-refundable</strong> except where required by applicable law or Google Play's official refund policy.</li>
-      <li>Chargeback abuse, voided purchases, receipt tampering, or unauthorized third-party top-up tools will result in immediate deduction of credited Virtual Items and permanent account suspension.</li>
-    </ul>
-
-    <h2>6. Advertisements (Google AdMob)</h2>
-    <ul>
-      <li>The App serves optional user-initiated rewarded video ads and other ad formats via <strong>Google AdMob</strong>.</li>
-      <li>Rewarded ad credits are granted only after verified ad completion. Using ad-blockers, modified APKs, emulators, auto-clickers, or scripts to fake ad views is strictly forbidden and results in immediate termination.</li>
-      <li>We are not responsible for third-party advertised products, websites, or services.</li>
-    </ul>
-
-    <h2>7. Fair Play, Guilds, Duels &amp; Anti-Cheat</h2>
-    <ul>
-      <li>Cheating, exploiting bugs, altering device time, reverse-engineering, automating gameplay, or tampering with network/API calls is strictly prohibited.</li>
-      <li>Offensive, hateful, harassing, impersonating, or infringing usernames, guild names, or guild bulletins are forbidden and may be renamed or deleted without notice.</li>
-      <li>Guild Dungeon Gate rules, Gate Break reputation penalties, duel outcomes, and penalty lockdowns are enforced automatically by our servers.</li>
-    </ul>
-
-    <h2>8. Suspension, Termination &amp; Account Deletion</h2>
-    <ul>
-      <li>We may suspend or terminate any account that violates these Terms, engages in fraud/cheating, or harms the community. Upon termination for cause, all Virtual Items and progress are forfeited without refund.</li>
-      <li>You may permanently delete your account anytime via <strong>Profile &gt; Settings &gt; Delete Account</strong> or our <a href="delete-account.html">Account Deletion Page</a>. Account deletion is irreversible.</li>
-    </ul>
-
-    <h2>9. Intellectual Property</h2>
-    <p>All code, artwork, 3D models, UI designs, audio assets, and trademarks in EARN WOULD belong to the developer or licensed partners. You may not copy, redistribute, decompile, or create modified versions of the App.</p>
-
-    <h2>10. Disclaimer of Warranties ("AS IS")</h2>
-    <p>The App is provided strictly <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of any kind, express or implied, including uninterrupted availability, error-free operation, or preservation of virtual scores during unexpected outages or maintenance.</p>
-
-    <h2>11. Limitation of Liability &amp; Indemnification</h2>
-    <ul>
-      <li>To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, personal injury, data loss, or loss of virtual items arising out of your use of the App.</li>
-      <li>Where liability cannot be excluded by law, our total cumulative liability for all claims shall not exceed the actual amount you paid for in-app purchases during the <strong>three (3) months</strong> prior to the claim, or INR 500, whichever is less.</li>
-      <li>You agree to indemnify and hold harmless the developer against any claims, losses, or legal costs resulting from your misuse of the App or violation of these Terms.</li>
-    </ul>
-
-    <h2>12. Governing Law &amp; Dispute Resolution</h2>
-    <p>These Terms are governed by the laws of <strong>India</strong>. Before initiating any legal proceeding, you agree to email <a href="mailto:earnwould@gmail.com">earnwould@gmail.com</a> and provide at least 30 days for good-faith resolution. Any unresolved dispute shall fall under the exclusive jurisdiction of the competent courts in <strong>Rajkot, Gujarat, India</strong>.</p>
-
-    <footer>
-      <strong>EARN WOULD (LEVEL UP)</strong> &nbsp;|&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="delete-account.html">Delete Account</a> &nbsp;|&nbsp; <a href="index.html">Home</a>
-    </footer>
   </main>
 </body>
 </html>
