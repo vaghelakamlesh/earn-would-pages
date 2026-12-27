@@ -90,7 +90,7 @@
         <img src="logo.png" alt="EARN WOULD Logo">
         <div>
           <h1>Delete Your Account</h1>
-          <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong><br>Support: <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a></div>
+          <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong><br>Updated: December 27, 2026 &bull; Support: <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a></div>
         </div>
       </div>
 
@@ -98,8 +98,8 @@
       <ol>
         <li>Open the <strong>EARN WOULD</strong> Android app and log in to your account.</li>
         <li>Tap your avatar icon in the top-right corner to open <strong>Profile</strong>.</li>
-        <li>Open <strong>Settings</strong> and tap <strong>Delete Account</strong>.</li>
-        <li>Confirm the prompt to permanently delete your account.</li>
+        <li>Open <strong>Settings &gt; Account &amp; Security</strong> and tap <strong>Delete account</strong>.</li>
+        <li>Type <strong>DELETE</strong> when prompted and confirm to permanently delete your account <strong>immediately</strong>.</li>
       </ol>
 
       <h2>Option 2: Request Deletion Without App Access</h2>
@@ -113,8 +113,9 @@
 
       <h2>What Minimal Data Is Retained</h2>
       <ul>
-        <li>A non-reversible one-way SHA-256 hash of your email address (used solely to prevent ban evasion and multi-account abuse).</li>
-        <li>Minimal purchase verification records if you made in-app purchases, retained solely for legal, tax, and fraud-prevention compliance.</li>
+        <li>A non-reversible one-way SHA-256 hash of your deleted email address (<code>deleted_accounts</code>), used solely to prevent ban evasion and multi-account abuse.</li>
+        <li>Minimal in-app purchase verification records (<code>iap_transactions</code>), if you made purchases, with your profile link cleared (<code>user_id</code> set to <code>NULL</code>), retained solely for legal, tax, accounting, and fraud-prevention compliance.</li>
+        <li>Anonymized guild governance entries (disband proposals/votes and reviewed join requests with the user reference set to <code>NULL</code>) to keep shared guild history intact.</li>
       </ul>
 
       <div class="box">
