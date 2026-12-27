@@ -111,7 +111,7 @@
         <img src="logo.png" alt="EARN WOULD Logo">
         <div>
           <h1>Privacy Policy</h1>
-          <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong><br>Updated: December 11, 2026 &bull; <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a></div>
+          <div class="meta">App: <strong>EARN WOULD (LEVEL UP)</strong><br>Updated: December 27, 2026 &bull; <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a></div>
         </div>
       </div>
 
@@ -139,7 +139,7 @@
 
       <div class="data-card">
         <b>In-App Purchase Verification Records</b>
-        <p>Order ID, product SKU, payment status, and verification token from authorized payment processors (such as Razorpay or Google Play Billing). We do <strong>not</strong> collect or store your card numbers, bank account details, or UPI PIN.</p>
+        <p>Where optional paid packs are enabled in your app version: order ID, product SKU, payment status, and verification token from <strong>Google Play Billing</strong> (Google Play version) or <strong>Razorpay</strong> (non-Play versions only). We do <strong>not</strong> collect or store your card numbers, bank account details, or UPI PIN.</p>
         <small>Purpose: Server-side verification, crediting virtual items, fraud prevention, and tax compliance.</small>
       </div>
 
@@ -158,7 +158,7 @@
       <h2>2. How We Use Your Information</h2>
       <ul>
         <li>To operate your Hunter account and sync quests, workouts, streaks, guilds, and passes across devices.</li>
-        <li>To verify digital in-app purchases and optional rewarded video advertisements on our servers.</li>
+        <li>To verify optional digital in-app purchases (only where enabled in that version) and optional rewarded video advertisements on our servers.</li>
         <li>To display leaderboards, guild rosters, and public Hunter profiles according to your privacy settings.</li>
         <li>To send in-app and push notifications for daily reminders, duels, and guild events (manageable anytime in Android device settings).</li>
         <li>To prevent cheating, duplicate/bot accounts, and unauthorized API tampering.</li>
@@ -172,8 +172,8 @@
       <ul>
         <li><strong>Supabase:</strong> Secure cloud authentication and PostgreSQL database hosting (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a>).</li>
         <li><strong>Google Sign-In &amp; Firebase Cloud Messaging (FCM):</strong> Authentication and push notifications (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
-        <li><strong>Authorized Payment Processors (Razorpay / Google Play Billing):</strong> Secure payment processing for optional digital items (<a href="https://razorpay.com/privacy/" target="_blank" rel="noopener">Razorpay Privacy Policy</a>).</li>
-        <li><strong>Google AdMob:</strong> Serving and verifying optional rewarded video ads. AdMob may use your Advertising ID (AAID) and IP address to serve ads and prevent ad fraud (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Advertising Policy</a>). You can reset or opt out of personalized ads anytime in <em>Android Settings &gt; Google &gt; Ads</em>.</li>
+        <li><strong>Payment Processors (Google Play Billing / Razorpay):</strong> On the <strong>Google Play</strong> version, optional paid digital packs (where enabled) are processed strictly through <strong>Google Play Billing</strong> (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>). <strong>Razorpay</strong> is used only on non-Play versions where enabled (<a href="https://razorpay.com/privacy/" target="_blank" rel="noopener">Razorpay Privacy Policy</a>).</li>
+        <li><strong>Google AdMob:</strong> Serving and verifying optional rewarded video ads and interstitial ads. AdMob may use your Advertising ID (AAID) and IP address to serve ads and prevent ad fraud (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Advertising Policy</a>). You can reset or opt out of personalized ads anytime in <em>Android Settings &gt; Google &gt; Ads</em>.</li>
       </ul>
 
       <h2>5. Health &amp; Sensor Permissions Disclosure</h2>
@@ -183,14 +183,14 @@
       <ul>
         <li>All traffic between the App and our servers is encrypted using HTTPS/TLS.</li>
         <li>Database tables are protected by Row Level Security (RLS) policies and server-side validation rules.</li>
-        <li>Active account data is retained while your account remains open. When you delete your account, your profile, gameplay history, inventory, and support messages are permanently deleted within 7 to 30 days.</li>
-        <li><strong>Minimal Data Retained After Deletion:</strong> Solely to prevent ban evasion, multi-account abuse, and comply with tax/accounting laws, we retain a non-reversible one-way SHA-256 hash of your deleted email address and minimal purchase verification records (without personal profile details).</li>
+        <li>Active account data is retained while your account remains open. In-app account deletion removes your account, profile, gameplay history, inventory, and support messages <strong>immediately</strong>. Email-based deletion requests are completed within <strong>7 days</strong> after ownership verification.</li>
+        <li><strong>Minimal Data Retained After Deletion:</strong> Solely to prevent ban evasion, multi-account abuse, preserve shared guild history, and comply with tax/accounting laws, we retain: (a) a non-reversible one-way SHA-256 hash of your deleted email address (<code>deleted_accounts</code>); (b) in-app purchase verification records (<code>iap_transactions</code>) with your profile link cleared (<code>user_id</code> set to <code>NULL</code>); and (c) anonymized guild governance entries (disband proposals/votes and reviewed join requests with the user reference set to <code>NULL</code>).</li>
       </ul>
 
       <h2>7. Your Rights &amp; Account Deletion</h2>
       <ul>
-        <li><strong>In-App Deletion:</strong> Open <strong>EARN WOULD &gt; Profile &gt; Settings &gt; Delete Account</strong>.</li>
-        <li><strong>Web / Email Deletion:</strong> Follow the instructions on our <a href="delete-account.html">Account Deletion Page</a> or email <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a> from your registered email address.</li>
+        <li><strong>In-App Deletion (Immediate):</strong> Open <strong>EARN WOULD &gt; Profile &gt; Settings &gt; Account &amp; Security &gt; Delete account</strong>, type <strong>DELETE</strong>, and confirm.</li>
+        <li><strong>Web / Email Deletion (Within 7 Days):</strong> Follow the instructions on our <a href="delete-account.html">Account Deletion Page</a> or email <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a> from your registered email address.</li>
       </ul>
 
       <h2>8. Age Requirement (18+ Only)</h2>
@@ -200,7 +200,8 @@
       <p>For privacy questions, data deletion requests, or grievances under India's Digital Personal Data Protection Act (DPDPA) or applicable laws:<br>
       <strong>Operator:</strong> Kamlesh Vaghela<br>
       <strong>Email:</strong> <a href="mailto:earnwould.support@gmail.com">earnwould.support@gmail.com</a><br>
-      <strong>Location:</strong> Gir Gadhada / Rajkot Region, Gujarat - 362530, India</p>
+      <strong>Location:</strong> Gir Gadhada / Rajkot Region, Gujarat - 362530, India<br>
+      <strong>Grievance Response Time:</strong> We acknowledge grievances within <strong>24 hours</strong> and resolve them within <strong>7 days</strong> of receipt.</p>
 
       <footer>
         <a href="index.html">Home</a>
